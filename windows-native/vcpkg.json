@@ -1,5 +1,5 @@
 {
   "name": "macwin-native",
-  "version-string": "0.1.0",
-  "dependencies": ["libarchive"]
+  "version-string": "0.2.0",
+  "dependencies": ["libarchive", "pugixml"]
 }
