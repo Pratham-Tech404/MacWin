@@ -54,6 +54,18 @@ with tempfile.TemporaryDirectory(prefix="macwin-tests-") as temp:
     result = run(malformed)
     assert result.returncode == 5, (result.returncode, result.stdout, result.stderr)
 
+    binary = root / "binary-manifest.ipsw"
+    with zipfile.ZipFile(binary, "w") as archive:
+        archive.writestr("BuildManifest.plist", b"bplist00" + bytes(32))
+    result = run(binary)
+    assert result.returncode == 6, (result.returncode, result.stdout, result.stderr)
+    assert "binary plist encoding" in result.stderr
+
+    broken_zip = root / "broken.ipsw"
+    broken_zip.write_bytes(b"this is not a zip archive")
+    result = run(broken_zip)
+    assert result.returncode == 2, (result.returncode, result.stdout, result.stderr)
+
     oversized = root / "oversized-manifest.ipsw"
     with zipfile.ZipFile(oversized, "w", compression=zipfile.ZIP_STORED) as archive:
         with archive.open("BuildManifest.plist", "w") as target:
