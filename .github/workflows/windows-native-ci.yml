@@ -1,0 +1,36 @@
+name: Windows native CI
+
+on:
+  push:
+    branches:
+      - main
+      - macwin/windows-native-prototype
+  pull_request:
+    branches:
+      - main
+      - macwin/windows-native-prototype
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure with CMake and vcpkg
+        shell: pwsh
+        run: |
+          cmake -S windows-native -B build/windows -A x64 `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows `
+            -DBUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build/windows --config Release --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build/windows -C Release --output-on-failure
