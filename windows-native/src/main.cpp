@@ -2,7 +2,6 @@
 #include <archive_entry.h>
 #include <pugixml.hpp>
 
-#include <algorithm>
 #include <cstdint>
 #include <filesystem>
 #include <iostream>
@@ -10,11 +9,11 @@
 #include <set>
 #include <string>
 #include <string_view>
-#include <vector>
 
 namespace {
 constexpr std::uint64_t kMaxEntries = 1'000'000;
 constexpr std::uint64_t kMaxPlistBytes = 16 * 1024 * 1024;
+constexpr std::string_view kBinaryPlistHeader = "bplist00";
 
 struct Summary {
     std::uint64_t entries = 0;
@@ -171,6 +170,13 @@ int inspect(const std::filesystem::path& path) {
     if (summary.entries == 0 || !summary.has_build_manifest) {
         std::cerr << "MacWin: archive does not look like a complete IPSW restore image.\n";
         return 4;
+    }
+
+    if (summary.build_manifest_xml.size() >= kBinaryPlistHeader.size()
+        && std::string_view(summary.build_manifest_xml.data(), kBinaryPlistHeader.size()) == kBinaryPlistHeader) {
+        std::cerr << "MacWin: BuildManifest.plist uses binary plist encoding. "
+                     "This build detects binary plists but does not decode them yet.\\n";
+        return 6;
     }
 
     pugi::xml_document manifest;
