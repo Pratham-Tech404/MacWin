@@ -54,6 +54,14 @@ with tempfile.TemporaryDirectory(prefix="macwin-tests-") as temp:
     result = run(malformed)
     assert result.returncode == 5, (result.returncode, result.stdout, result.stderr)
 
+    duplicate = root / "duplicate-manifest.ipsw"
+    with zipfile.ZipFile(duplicate, "w") as archive:
+        archive.writestr("BuildManifest.plist", MANIFEST)
+        archive.writestr("Firmware/BuildManifest.plist", MANIFEST)
+    result = run(duplicate)
+    assert result.returncode == 7, (result.returncode, result.stdout, result.stderr)
+    assert "multiple BuildManifest.plist" in result.stderr
+
     binary = root / "binary-manifest.ipsw"
     with zipfile.ZipFile(binary, "w") as archive:
         archive.writestr("BuildManifest.plist", b"bplist00" + bytes(32))
