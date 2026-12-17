@@ -21,6 +21,7 @@ Apple Silicon macOS expects a particular platform environment. An IPSW is a rest
 | windows-native | Native Windows tools and eventual desktop frontend | Initial CLI |
 | IPSW reader | Validate ZIP container and enumerate restore metadata | Implemented prototype |
 | Manifest parser | Read XML BuildManifest and report selected identifiers | Implemented prototype |
+| Inspector tests | Synthetic IPSW fixtures for success and failure paths | Added; not yet run |
 | Binary plist support | Parse binary property lists where encountered | Not implemented |
 | APFS/AEA research | Understand filesystem and encrypted payload formats | Research |
 | CPU execution layer | Evaluate x86-64-hosted ARM64 emulation | Research |
@@ -31,16 +32,17 @@ Apple Silicon macOS expects a particular platform environment. An IPSW is a rest
 ## Milestones
 
 ### M0 — Repository separation
-- Keep inherited iDroid sources and notices intact.
-- Create a Windows-native build directory independent of the Android build.
-- Document the new target and capability boundaries.
+- [x] Keep inherited iDroid sources and notices intact.
+- [x] Create a Windows-native build directory independent of the Android build.
+- [x] Document the new target and capability boundaries.
 
 ### M1 — IPSW inspection
 - [x] Open IPSW ZIP archives without modifying them.
 - [x] Enumerate entries and summarize restore metadata.
 - [x] Parse XML BuildManifest and report selected product/build fields.
-- [ ] Add automated tests for malformed archives, missing manifests, and oversized manifests.
+- [x] Add automated tests for valid, missing, malformed, and oversized manifests.
 - [ ] Add binary plist detection and parsing.
+- [ ] Validate metadata against a legally obtained sample IPSW.
 
 ### M2 — Firmware format research
 - Document APFS, AEA, IMG4/IM4P, cryptex, and restore-manifest relationships.
