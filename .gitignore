@@ -1,4 +1,15 @@
-/work/
+# CMake build output
 /build/
-__pycache__/
-.DS_Store
+/cmake-build-*/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Native binaries
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
