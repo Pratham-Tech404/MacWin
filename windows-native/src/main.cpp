@@ -19,6 +19,7 @@ struct Summary {
     std::uint64_t entries = 0;
     std::uint64_t known_uncompressed_bytes = 0;
     bool has_build_manifest = false;
+    bool duplicate_build_manifest = false;
     bool has_restore_plist = false;
     bool has_firmware_payload = false;
     std::string build_manifest_xml;
@@ -134,6 +135,12 @@ int inspect(const std::filesystem::path& path) {
         }
 
         if (is_build_manifest(name)) {
+            if (summary.has_build_manifest) {
+                std::cerr << "MacWin: archive contains multiple BuildManifest.plist entries; refusing ambiguous metadata.\\n";
+                summary.duplicate_build_manifest = true;
+                status = ARCHIVE_FATAL;
+                break;
+            }
             summary.has_build_manifest = true;
             if (!read_entry_bounded(reader, summary.build_manifest_xml)) {
                 status = ARCHIVE_FATAL;
@@ -166,6 +173,7 @@ int inspect(const std::filesystem::path& path) {
               << "Restore.plist: " << (summary.has_restore_plist ? "found" : "not found") << "\n"
               << "Firmware-like payloads: " << (summary.has_firmware_payload ? "found" : "not found") << "\n";
 
+    if (summary.duplicate_build_manifest) return 7;
     if (!read_ok) return 3;
     if (summary.entries == 0 || !summary.has_build_manifest) {
         std::cerr << "MacWin: archive does not look like a complete IPSW restore image.\n";
