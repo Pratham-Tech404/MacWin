@@ -5,7 +5,7 @@
 - Host OS: Windows 10/11 x64
 - Input: Apple Silicon macOS IPSW restore archives
 - Frontend: native Windows desktop application
-- Current deliverable: read-only IPSW archive inspector
+- Current deliverable: read-only IPSW archive and XML manifest inspector
 - Current status: prototype; no macOS boot capability
 
 ## Why this is a separate architecture
@@ -19,9 +19,10 @@ Apple Silicon macOS expects a particular platform environment. An IPSW is a rest
 | Component | Responsibility | Status |
 | --- | --- | --- |
 | windows-native | Native Windows tools and eventual desktop frontend | Initial CLI |
-| IPSW reader | Validate ZIP container and enumerate restore metadata | Initial |
-| Manifest parser | Read BuildManifest and identify product/build metadata | Planned |
-| APFS/AEA research | Understand filesystem and encrypted payload formats | Planned |
+| IPSW reader | Validate ZIP container and enumerate restore metadata | Implemented prototype |
+| Manifest parser | Read XML BuildManifest and report selected identifiers | Implemented prototype |
+| Binary plist support | Parse binary property lists where encountered | Not implemented |
+| APFS/AEA research | Understand filesystem and encrypted payload formats | Research |
 | CPU execution layer | Evaluate x86-64-hosted ARM64 emulation | Research |
 | Platform model | Research required Apple Silicon device interfaces | Research |
 | Display/input/audio | Windows-native presentation and input | Planned |
@@ -35,10 +36,11 @@ Apple Silicon macOS expects a particular platform environment. An IPSW is a rest
 - Document the new target and capability boundaries.
 
 ### M1 — IPSW inspection
-- Open IPSW ZIP archives without modifying them.
-- Enumerate entries and summarize restore metadata.
-- Parse the manifest in a later change and report product/build identifiers.
-- Add malformed archive and large-file tests.
+- [x] Open IPSW ZIP archives without modifying them.
+- [x] Enumerate entries and summarize restore metadata.
+- [x] Parse XML BuildManifest and report selected product/build fields.
+- [ ] Add automated tests for malformed archives, missing manifests, and oversized manifests.
+- [ ] Add binary plist detection and parsing.
 
 ### M2 — Firmware format research
 - Document APFS, AEA, IMG4/IM4P, cryptex, and restore-manifest relationships.
