@@ -48,9 +48,9 @@ Run:
 .\windows-native\build\Release\macwin-inspect.exe "C:\path\to\restore.ipsw"
 ```
 
-The inspector reads the ZIP archive and reports entries, total uncompressed size, and common restore metadata. It does not decrypt firmware or modify the IPSW.
+The inspector reads the ZIP archive and reports entries, total uncompressed size, and selected fields from an XML `BuildManifest.plist`. Binary plist manifests are detected but not decoded yet. It does not decrypt firmware or modify the IPSW.\n\nRun the synthetic test suite after building:\n\n```powershell\nctest --test-dir windows-native/build -C Release --output-on-failure\n```
 
-## Technical and licensing limits
+## Continuous integration\n\nThe `Windows native CI` GitHub Actions workflow configures the project with vcpkg, builds it on `windows-latest`, and runs the CTest suite.\n\n## Technical and licensing limits
 
 - An Apple Silicon macOS IPSW targets Apple Silicon hardware. It is not a generic x64 Windows boot image.
 - A Windows x64 host needs a substantial emulation or virtualization layer; native ARM64 execution cannot be assumed.
