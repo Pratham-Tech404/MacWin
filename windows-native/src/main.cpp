@@ -175,7 +175,7 @@ int inspect(const std::filesystem::path& path) {
     if (summary.build_manifest_xml.size() >= kBinaryPlistHeader.size()
         && std::string_view(summary.build_manifest_xml.data(), kBinaryPlistHeader.size()) == kBinaryPlistHeader) {
         std::cerr << "MacWin: BuildManifest.plist uses binary plist encoding. "
-                     "This build detects binary plists but does not decode them yet.\\n";
+                     "This build detects binary plists but does not decode them yet.\n";
         return 6;
     }
 
