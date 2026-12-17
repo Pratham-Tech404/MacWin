@@ -41,7 +41,7 @@ Apple Silicon macOS expects a particular platform environment. An IPSW is a rest
 - [x] Enumerate entries and summarize restore metadata.
 - [x] Parse XML BuildManifest and report selected product/build fields.
 - [x] Add automated tests for valid, missing, malformed, and oversized manifests.
-- [ ] Add binary plist detection and parsing.
+- [x] Detect binary plist manifests and report the unsupported encoding clearly.\n- [ ] Decode binary property lists.
 - [ ] Validate metadata against a legally obtained sample IPSW.
 
 ### M2 — Firmware format research
