@@ -136,7 +136,7 @@ int inspect(const std::filesystem::path& path) {
 
         if (is_build_manifest(name)) {
             if (summary.has_build_manifest) {
-                std::cerr << "MacWin: archive contains multiple BuildManifest.plist entries; refusing ambiguous metadata.\\n";
+                std::cerr << "MacWin: archive contains multiple BuildManifest.plist entries; refusing ambiguous metadata.\n";
                 summary.duplicate_build_manifest = true;
                 status = ARCHIVE_FATAL;
                 break;
