@@ -1,0 +1,5 @@
+{
+  "name": "macwin-native",
+  "version-string": "0.1.0",
+  "dependencies": ["libarchive"]
+}
