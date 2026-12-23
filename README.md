@@ -46,7 +46,7 @@ The roadmap describes research goals, not promised release features or dates.
 
 ## Repository lineage
 
-MacWin is a separate project from **MacDows**. Its starting point is the [iDroid codebase](https://github.com/tiann/iDroid), which explores running iOS user space on Android.
+MacWin's starting point is the [iDroid codebase](https://github.com/tiann/iDroid), which explores running iOS user space on Android.
 
 The repository currently retains substantial iDroid-era source, build files, and documentation. That inherited material is not evidence that the Windows MacWin application or a macOS runtime is already implemented. MacWin-specific work is being developed toward its own Windows-focused purpose.
 
